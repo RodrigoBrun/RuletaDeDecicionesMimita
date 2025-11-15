@@ -1,0 +1,371 @@
+:root {
+  --bg: #f5f7fb;
+  --card-bg: #ffffff;
+  --primary: #ff5da2;
+  --primary-dark: #ff2e8a;
+  --primary-soft: #ffe3f1;
+  --accent: #6c5ce7;
+  --border-subtle: #e2e4f0;
+  --text-main: #222222;
+  --text-soft: #6b7280;
+  --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.12);
+  --radius-lg: 22px;
+
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+/* Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at top left, #fdf2ff 0, var(--bg) 40%);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  padding: 24px;
+}
+
+/* ------------ UTILIDADES ------------ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ------------ HEADER ------------ */
+
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.header__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4vw, 2.8rem);
+  letter-spacing: 0.03em;
+}
+
+/* ------------ LAYOUT PRINCIPAL ------------ */
+
+.main {
+  display: flex;
+  justify-content: center;
+}
+
+.roulette-section {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(260px, 320px);
+  gap: 40px;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1060px;
+}
+
+/* ------------ TARJETAS ------------ */
+
+.roulette-card,
+.options-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 24px 26px 26px;
+}
+
+.roulette-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.options-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+/* ------------ RULETA & FLECHA ------------ */
+
+.roulette-card__wheel-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+/* Canvas responsivo */
+#rouletteCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  background: #f9fafb;
+  box-shadow: 0 0 0 12px #ffffff, 0 18px 40px rgba(15, 23, 42, 0.18);
+}
+
+/* Flecha fija arriba, apuntando hacia abajo */
+.roulette-pointer {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 22px solid transparent;
+  border-right: 22px solid transparent;
+  border-bottom: 42px solid var(--primary-dark); /* Punta hacia abajo */
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.3));
+  z-index: 10;
+  border-radius: 6px;
+}
+
+/* ------------ BOTONES ------------ */
+
+.btn {
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease,
+    background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn--primary {
+  margin-top: 22px;
+  padding: 12px 28px;
+  font-size: 1.05rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  box-shadow: 0 10px 22px rgba(236, 72, 153, 0.4);
+}
+
+.btn--primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn--primary:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px rgba(236, 72, 153, 0.48);
+}
+
+.btn--icon {
+  width: 42px;
+  height: 42px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 1.6rem;
+  box-shadow: 0 8px 18px rgba(236, 72, 153, 0.35);
+}
+
+.btn--icon:hover {
+  transform: translateY(-1px) scale(1.03);
+}
+
+.btn--ghost {
+  margin-top: 10px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn--ghost:hover {
+  background: #f9fafb;
+}
+
+/* ------------ RESULTADO ------------ */
+
+.result-box {
+  margin-top: 18px;
+  min-height: 32px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.result-box--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.result-box__label {
+  font-weight: 500;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  margin-right: 4px;
+}
+
+/* ------------ LISTA DE OPCIONES ------------ */
+
+.options-list {
+  list-style: none;
+  margin-bottom: 16px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.options-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.options-list::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 999px;
+}
+
+.options-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: #fcfcff;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.options-item__label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.options-item__delete {
+  border: none;
+  background: transparent;
+  color: var(--primary-dark);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px 4px 2px;
+}
+
+.options-item--winner {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 1px rgba(236, 72, 153, 0.25);
+}
+
+/* ------------ INPUT PARA NUEVAS OPCIONES ------------ */
+
+.options-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.options-input__field {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.options-input__field:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px rgba(236, 72, 153, 0.25);
+}
+
+/* ------------ FOOTER ------------ */
+
+.footer {
+  margin-top: 36px;
+  text-align: left;
+}
+
+.footer__text {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+/* ------------ RESPONSIVE ------------ */
+
+@media (max-width: 900px) {
+  body {
+    padding: 16px;
+  }
+
+  .roulette-section {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 560px;
+  }
+
+  .options-card {
+    order: -1; /* Panel arriba en mobile */
+  }
+
+  .footer {
+    text-align: center;
+  }
+}
+
+
+.roulette-pointer {
+  position: absolute;
+  /* antes estaba por ejemplo en -34px */
+  top: -10px; /* 👈 bajamos la flecha: la punta entra un poquito en la ruleta */
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  width: 0;
+  height: 0;
+  border-left: 22px solid transparent;
+  border-right: 22px solid transparent;
+  border-bottom: 42px solid var(--primary-dark);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+  z-index: 10;
+}
+
+/* Animación tipo “TAC” al finalizar */
+@keyframes pointerTap {
+  0% {
+    transform: translateX(-50%) rotate(180deg) translateY(0);
+  }
+  35% {
+    transform: translateX(-50%) rotate(180deg) translateY(6px); /* baja un poquito */
+  }
+  100% {
+    transform: translateX(-50%) rotate(180deg) translateY(0); /* vuelve */
+  }
+}
+
+/* Esta clase se activa desde JS */
+.roulette-pointer.tap {
+  animation: pointerTap 0.18s ease-out;
+}

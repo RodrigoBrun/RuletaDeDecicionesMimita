@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Las Decisiones de Mimita</title>
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1 class="header__title">✨ Las Decisiones de Mimita ✨</h1>
+  </header>
+
+  <main class="main">
+    <section class="roulette-section">
+      <!-- Bloque ruleta -->
+      <article class="roulette-card">
+        <div class="roulette-card__wheel-wrapper">
+          <div class="roulette-pointer" aria-hidden="true"></div>
+          <canvas id="rouletteCanvas" width="500" height="500" aria-label="Ruleta de decisiones"></canvas>
+        </div>
+
+        <button id="spinButton" class="btn btn--primary">
+          Girar ruleta
+        </button>
+
+        <p id="resultBox" class="result-box" aria-live="polite"></p>
+      </article>
+
+      <!-- Panel de opciones -->
+      <aside class="options-card" aria-label="Opciones de la ruleta">
+        <h2 class="options-card__title">Opciones</h2>
+        <ul id="optionsList" class="options-list"></ul>
+
+        <div class="options-input">
+          <label class="sr-only" for="newOptionInput">Agregar opción</label>
+          <input
+            type="text"
+            id="newOptionInput"
+            class="options-input__field"
+            placeholder="Agregar opción..."
+          />
+          <button id="addOptionButton" class="btn btn--icon" aria-label="Agregar opción">
+            +
+          </button>
+        </div>
+
+        <button id="resetOptionsButton" class="btn btn--ghost">
+          Volver a opciones por defecto
+        </button>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__text">
+      Hecho con 💙 por Rodri para Mimita
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
